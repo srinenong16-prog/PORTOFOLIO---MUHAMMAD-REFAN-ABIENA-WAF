@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Refan Abiena Wafa — UI/UX & Front-End</title>
+
+  <style>
+    /* =========================
+       Variables & base reset
+       ========================= */
+    :root{
+      --bg-1: linear-gradient(135deg,#0f172a 0%, #0b1220 40%, #081028 100%);
+      --card: rgba(255,255,255,0.04);
+      --glass: rgba(255,255,255,0.06);
+      --accent-start: #6ee7b7;
+      --accent-end: #60a5fa;
+      --muted: #aab3c2;
+      --glass-border: rgba(255,255,255,0.08);
+      --max-width: 1100px;
+      --radius: 14px;
+      --fw-regular: 400;
+      --fw-medium: 600;
+      --fw-bold: 700;
+      --transition: 240ms cubic-bezier(.2,.9,.3,1);
+    }
+
+    *{box-sizing: border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(96,165,250,0.06), transparent 10%),
+                  radial-gradient(900px 500px at 90% 90%, rgba(110,231,183,0.04), transparent 8%),
+                  var(--bg-1);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* =========================
+       Container utilities
+       ========================= */
+    .container{
+      width:90%;
+      max-width:var(--max-width);
+      margin:0 auto;
+    }
+
+    /* =========================
+       Navbar (sticky)
+       ========================= */
+    header.nav{
+      position:sticky;
+      top:0;
+      z-index:40;
+      backdrop-filter: blur(6px) saturate(120%);
+      background: linear-gradient(180deg, rgba(8,12,28,0.6), rgba(8,12,28,0.35));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      padding:12px 0;
+    }
+    .brand{
+      display:flex;
+      gap:.75rem;
+      align-items:center;
+      font-weight:var(--fw-bold);
+      letter-spacing:.2px;
+    }
+    .brand .logo-dot{
+      width:36px;height:36px;border-radius:10px;
+      background: linear-gradient(135deg,var(--accent-start),var(--accent-end));
+      display:inline-grid;place-items:center;color:#04202a;font-weight:800;
+      box-shadow: 0 6px 20px rgba(96,165,250,0.12);
+      font-size:14px;
+    }
+    nav.main-nav{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    nav.main-nav a{
+      padding:8px 12px;border-radius:10px;font-weight:var(--fw-medium);
+      color:var(--muted); transition: color var(--transition), background var(--transition), transform var(--transition);
+    }
+    nav.main-nav a:hover{color:#fff; transform:translateY(-2px)}
+    .cta-small{
+      padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,var(--accent-start),var(--accent-end));
+      color:#021024;font-weight:700;
+      box-shadow: 0 6px 20px rgba(96,165,250,0.12);
+    }
+
+    /* Mobile nav toggle */
+    .nav-toggle{
+      display:none;
+      background:transparent;border:0;color:var(--muted);
+      font-size:20px;padding:6px;border-radius:8px;
+    }
+
+    /* =========================
+       Hero
+       ========================= */
+    .hero{
+      min-height:calc(100vh - 72px);
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:40px;
+      align-items:center;
+      padding:64px 0;
+    }
+    .hero-left{
+      max-width:720px;
+    }
+    .eyebrow{
+      display:inline-block;
+      padding:6px 12px;border-radius:999px;
+      background: linear-gradient(90deg, rgba(110,231,183,0.12), rgba(96,165,250,0.08));
+      color:var(--muted);
+      font-weight:600;font-size:13px;margin-bottom:18px;
+    }
+    h1{
+      margin:0 0 12px 0;
+      font-size:clamp(28px,5vw,44px);
+      line-height:1.02;
+      letter-spacing:-0.6px;
+      background: linear-gradient(90deg,#ffffff, #dbe9ff 70%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight:800;
+    }
+    .role{color:var(--muted);margin-bottom:18px;font-size:15px}
+    .tagline{
+      color:#d6e6fb;
+      font-size:16px;margin-bottom:26px;max-width:60ch;
+    }
+
+    .hero-actions{display:flex;gap:14px;align-items:center}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;
+      font-weight:700;cursor:pointer;border:0;
+      transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+    }
+    .btn-primary{
+      background: linear-gradient(90deg,var(--accent-start),var(--accent-end));
+      color:#022033; box-shadow: 0 12px 30px rgba(96,165,250,0.12);
+    }
+    .btn-ghost{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+    }
+    .btn:hover{transform:translateY(-4px)}
+    .small-note{font-size:13px;color:var(--muted);margin-top:12px}
+
+    /* Profile card */
+    .hero-right{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+    .profile-card{
+      width:320px; max-width:100%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:20px;padding:20px;border:1px solid var(--glass-border);
+      box-shadow: 0 18px 40px rgba(2,6,23,0.6);
+      display:flex;flex-direction:column;align-items:center;gap:18px;
+    }
+    .profile-pic{
+      width:300px;height:300px;border-radius:20px;overflow:hidden;
+      display:inline-block;flex-shrink:0;border:6px solid rgba(255,255,255,0.04);
+      background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      object-fit:cover;box-shadow: 0 14px 30px rgba(2,6,23,0.6);
+    }
+    .profile-name{font-weight:700;font-size:18px}
+    .profile-sub{color:var(--muted);font-size:13px}
+
+    /* =========================
+       Sections: About / Projects / Contact
+       ========================= */
+    section{padding:72px 0}
+    h2.section-title{
+      font-size:20px;margin:0 0 18px 0;
+      display:flex;align-items:center;gap:12px;
+    }
+    .underline{
+      height:42px;width:42px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent-start),var(--accent-end));
+      display:inline-grid;place-items:center;color:#021024;font-weight:800;
+      font-size:14px;
+    }
+
+    .about{
+      display:grid;grid-template-columns: 1fr 320px;gap:36px;align-items:start;
+    }
+    .about p{color:#d6e6fb;margin:0 0 18px 0}
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill-badge{
+      padding:8px 12px;background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-radius:999px;font-weight:600;font-size:13px;color:var(--muted);border:1px solid rgba(255,255,255,0.03)
+    }
+
+    /* Projects cards */
+    .projects-grid{
+      display:grid;grid-template-columns: repeat(3,1fr);gap:18px;
+      margin-top:18px;
+    }
+    .proj-card{
+      background:var(--card);padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);
+      display:flex;flex-direction:column;gap:10px;min-height:140px;
+    }
+    .proj-title{font-weight:700}
+    .proj-desc{color:var(--muted);font-size:14px;flex:1}
+
+    /* Contact */
+    .contact-cards{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+    .contact-item{
+      display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--glass);
+      border:1px solid rgba(255,255,255,0.03)
+    }
+    .contact-item a{font-weight:600;color:#eaf4ff}
+    .icon{
+      width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent-start),var(--accent-end));color:#021024;font-weight:800;
+    }
+
+    /* Footer */
+    footer{
+      padding:28px 0 60px 0;color:var(--muted);font-size:14px;text-align:center;
+      border-top:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* =========================
+       Responsive
+       ========================= */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr 360px;padding:42px 0;gap:26px}
+      .about{grid-template-columns:1fr}
+      .projects-grid{grid-template-columns: repeat(2,1fr)}
+    }
+
+    @media (max-width:780px){
+      .nav-toggle{display:inline-block}
+      nav.main-nav{display:none}
+      header.nav{padding:8px 0}
+      .hero{grid-template-columns:1fr;padding:34px 0;gap:20px;min-height:auto}
+      .hero-right{order: -1}
+      .profile-card{width:100%}
+      .profile-pic{width:260px;height:260px}
+      .projects-grid{grid-template-columns:1fr}
+      .hero-left{max-width:100%}
+      .hero-actions{flex-direction:column;align-items:flex-start}
+      .small-note{margin-left:2px}
+    }
+
+    /* Mobile nav open */
+    .mobile-nav{
+      display:none;
+      position:fixed;inset:64px 18px auto 18px;padding:14px;border-radius:12px;
+      background:linear-gradient(180deg, rgba(3,7,18,0.9), rgba(3,7,18,0.85));
+      border:1px solid rgba(255,255,255,0.03);box-shadow: 0 20px 60px rgba(2,6,23,0.6);
+    }
+    .mobile-nav.open{display:block}
+    .mobile-nav a{display:block;padding:10px 8px;border-radius:8px;color:var(--muted);margin-bottom:6px}
+    .mobile-nav a:hover{color:#fff}
+
+    /* Small tweaks */
+    .muted{color:var(--muted)}
+    .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <div class="brand" aria-label="Logo">
+        <div class="logo-dot">RA</div>
+        <div>
+          <div style="font-size:14px">Refan Abiena</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">UI/UX & Front-End</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <a href="#tentang">Tentang</a>
+        <a href="#projek">Projek</a>
+        <a href="#kontak">Kontak</a>
+        <a href="#projek" class="cta-small">Lihat Projek</a>
+      </nav>
+
+      <!-- Mobile toggle -->
+      <button class="nav-toggle" aria-controls="mobile-nav" aria-expanded="false" id="navToggle" title="Menu">
+        ☰
+      </button>
+
+      <!-- Mobile nav panel -->
+      <div id="mobile-nav" class="mobile-nav" aria-hidden="true">
+        <a href="#tentang">Tentang</a>
+        <a href="#projek">Projek</a>
+        <a href="#kontak">Kontak</a>
+        <a href="#projek" class="cta-small" style="display:inline-block;margin-top:8px">Lihat Projek</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero container" id="home" aria-label="Hero">
+      <div class="hero-left">
+        <div class="eyebrow">Halo — Saya Refan</div>
+        <h1>Muhammad Refan</h1>
+        <div class="role">Pelajar yang belajar Front-End Developer</div>
+        <div class="tagline">Menciptakan pengalaman digital yang intuitif dan memukau. Saya menyatukan estetika desain dengan implementasi kode yang bersih untuk produk yang mudah digunakan.</div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projek" title="Lihat Projek Saya">Lihat Projek Saya →</a>
+          <a class="btn btn-ghost" href="#kontak" title="Hubungi">Hubungi Saya</a>
+        </div>
+        <div class="small-note muted">Selalu terbuka untuk kolaborasi, magang, dan proyek pembelajaran.</div>
+      </div>
+
+      <div class="hero-right" aria-hidden="false">
+        <div class="profile-card" role="region" aria-label="Foto profil dan info">
+          <!-- Provided image (300x300). Jika gambar tidak muncul, periksa URL sumber. -->
+          <img class="profile-pic" src="https://i.ibb.co.com/YFS8v06M/Screenshot-2025-08-29-11-45-17-79-99c04817c0de5652397fc8b56c3b3817.jpg"
+               alt="Foto Muhammad Refan (profil)" width="300" height="300">
+          <div style="text-align:center">
+            <div class="profile-name">Muhammad Refan</div>
+            <div class="profile-sub">UI/UX Designer & Front-End (Pelajar)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="tentang" aria-labelledby="about-title" class="container">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
+        <div class="underline">A</div>
+        <h2 id="about-title" class="section-title">Tentang Saya</h2>
+      </div>
+
+      <div class="about">
+        <div>
+          <p>
+            Saya adalah pelajar yang bersemangat mempelajari desain antarmuka dan pengembangan front-end. Saya menyukai proses merancang pengalaman yang masuk akal—dari riset, wireframing, sampai implementasi interaktif dengan kode.
+            Saya percaya bahwa desain yang baik lahir dari keseimbangan estetika, kegunaan, dan performa.
+          </p>
+
+          <div style="margin-top:12px">
+            <strong class="muted">Skills:</strong>
+            <div class="skills" style="margin-top:10px">
+              <span class="skill-badge">HTML</span>
+              <span class="skill-badge">CSS</span>
+              <span class="skill-badge">JavaScript</span>
+              <span class="skill-badge">PHP</span>
+            </div>
+          </div>
+        </div>
+
+        <aside style="align-self:start">
+          <div style="padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)">
+            <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Quick facts</div>
+            <div style="font-weight:700">Design focus</div>
+            <div class="muted" style="font-size:13px;margin-top:8px">UI, Prototyping, Front-end implementation</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projek" aria-labelledby="projects-title" class="container">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
+        <div class="underline">P</div>
+        <h2 id="projects-title" class="section-title">Projek</h2>
+      </div>
+
+      <p class="muted" style="margin-top:0">Contoh proyek dan latihan — menggunakan pendekatan desain responsif dan kode yang bersih.</p>
+
+      <div class="projects-grid" aria-live="polite">
+        <article class="proj-card">
+          <div class="proj-title">Portfolio Redesign</div>
+          <div class="proj-desc">Redesign portofolio personal dengan fokus pada tipografi, layout responsif, dan micro-interactions.</div>
+          <div style="font-size:13px;color:var(--muted)">HTML • CSS • JavaScript</div>
+        </article>
+
+        <article class="proj-card">
+          <div class="proj-title">Landing Page Edukasi</div>
+          <div class="proj-desc">Landing page interaktif untuk materi pembelajaran, dilengkapi modul kuis sederhana.</div>
+          <div style="font-size:13px;color:var(--muted)">HTML • CSS • PHP (backend sederhana)</div>
+        </article>
+
+        <article class="proj-card">
+          <div class="proj-title">Prototype App</div>
+          <div class="proj-desc">Prototype high-fidelity untuk aplikasi mobile, menguji alur onboarding dan dashboard.</div>
+          <div style="font-size:13px;color:var(--muted)">Figma • Prototyping</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="kontak" aria-labelledby="contact-title" class="container">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
+        <div class="underline">H</div>
+        <h2 id="contact-title" class="section-title">Hubungi Saya</h2>
+      </div>
+
+      <div class="contact-cards">
+        <div class="contact-item">
+          <div class="icon">✉️</div>
+          <div>
+            <div style="font-size:13px;color:var(--muted)">Email</div>
+            <a href="mailto:charlesroquero16@gmail.com" aria-label="Kirim email">charlesroquero16@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="icon">💬</div>
+          <div>
+            <div style="font-size:13px;color:var(--muted)">WhatsApp</div>
+            <a href="https://wa.me/629601746399" target="_blank" rel="noopener" aria-label="Buka WhatsApp">+62 9601746399</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="icon">📷</div>
+          <div>
+            <div style="font-size:13px;color:var(--muted)">Instagram</div>
+            <a href="https://instagram.com/repanabnwf" target="_blank" rel="noopener" aria-label="Instagram">@repanabnwf</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 [Muhammad Refan A.W ]. Dibuat dengan sepenuh hati.
+  </footer>
+
+  <script>
+    // Simple mobile nav toggle and smooth scroll behavior
+    (function(){
+      const toggle = document.getElementById('navToggle');
+      const mobile = document.getElementById('mobile-nav');
+
+      toggle.addEventListener('click', () => {
+        const open = mobile.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobile.setAttribute('aria-hidden', open ? 'false' : 'true');
+      });
+
+      // Close mobile nav when a link is clicked
+      mobile.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        mobile.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+      }));
+
+      // Smooth scroll for all internal links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          const targetId = this.getAttribute('href').slice(1);
+          if (!targetId) return;
+          const el = document.getElementById(targetId);
+          if (!el) return;
+          e.preventDefault();
+          el.scrollIntoView({behavior:'smooth',block:'start'});
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
